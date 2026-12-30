@@ -10,7 +10,7 @@ from sklearn.linear_model import LogisticRegression
 lr = LogisticRegression()
 from sklearn.metrics import accuracy_score 
 from mlxtend.plotting import plot_decision_regions
-
+import pickle 
 
 
 df = pd.read_csv('Toy_Project/placement.csv')
@@ -34,3 +34,25 @@ y_pred = lr.predict (x_test)
 print (accuracy_score(y_pred, y_test))
 plot_decision_regions(x_train, y_train.values, clf=lr, legend=2)
 plt.show()
+
+
+# At the bottom of main.py
+with open('Toy_Project/web.pkl', 'wb') as file:
+    pickle.dump(lr, file)
+
+# In main.py
+bundle = {
+    'model': lr,
+    'scaler': scaler
+}
+
+with open('Toy_Project/web.pkl', 'wb') as file:
+    pickle.dump(bundle, file)
+
+bundle = {
+    'model': lr,
+    'scaler': scaler
+}
+
+with open('Toy_Project/web.pkl', 'wb') as file:
+    pickle.dump(bundle, file)
